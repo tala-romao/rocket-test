@@ -52,6 +52,21 @@ export default class {
     }
   }
 
+  toggleHoverStateOnScroll() {
+    window.addEventListener('scroll', () => {
+      this.hoveredElems.forEach((el, i) => {
+        const coords = el.getBoundingClientRect();
+        const coordLeftTrue = this.cursorLeftPosition > coords.left && this.cursorLeftPosition < coords.right;
+        const coordTopTrue = this.cursorTopPosition > coords.top && this.cursorTopPosition < coords.bottom;
+        if (coordLeftTrue && coordTopTrue) {
+          this.cursorOver();
+        } else {
+          this.cursorOut();
+        }
+      });
+    });
+  }
+
   toggleCursorVisibility() {
     document.addEventListener('mouseleave', e => {
       this.cursor.classList.add('cursor--hidden');
@@ -68,6 +83,7 @@ export default class {
       this.hideDefaultCursor();
       this.initCursor();
       this.toggleCursorVisibility();
+      this.toggleHoverStateOnScroll();
       this.resetCursor();
       this.hoveredCursor();
     }
