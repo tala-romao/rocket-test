@@ -16,6 +16,8 @@ export default class {
   }
 
   initCursor() {
+    this.cursor.classList.remove('cursor--hidden');
+
     document.addEventListener("mousemove", e => {
       this.cursorLeftPosition = e.clientX;
       this.cursorTopPosition = e.clientY;
