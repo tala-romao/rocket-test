@@ -2,7 +2,7 @@
   position: fixed;
   z-index: map-get($z-index, cursor);
   // left: 0; // 0 or 1/2 of cursor width
-  // top: 0; // 0 of 1/2 of cursor height
+  // top: 0; // 0 or 1/2 of cursor height
   // width: 36px; // size of your cursor
   // height: 36px; // size of your cursor
   pointer-events: none;
