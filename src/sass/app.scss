@@ -4,12 +4,11 @@
 @import "vars";
 @import "mixins/general";
 @import "mixins/media";
-@import "libs/swiper";
 
 // Common styles
 @import "common/default";
 @import "common/typo";
-@import "common/grid";
+@import "common/layout";
 @import "common/forms";
 @import "common/buttons";
 
@@ -18,8 +17,6 @@
 @import "blocks/header";
 @import "blocks/footer";
 
-// Pages styles
-@import "pages/pages";
 // Home Page styles
 @import "pages/home/hero";
 
