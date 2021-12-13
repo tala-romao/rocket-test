@@ -1,93 +1,131 @@
 import { gsap } from 'gsap';
 import { isTouch } from './../helpers/detect-device';
 
+/**
+ * Creates custom cursor
+ * @class
+ * How to use
+ * @example
+ * const cursor = new Cursor();
+ * cursor.init();
+ */
 export default class {
-  constructor() {
-    this.cursor = document.querySelector('.cursor');
-    this.hoveredElems = document.querySelectorAll('a:not(.no-hovered), button:not(.no-hovered), input:not(.no-hovered), textarea:not(.no-hovered), select:not(.no-hovered), [class*=button]:not(.no-hovered), [class*=btn]:not(.no-hovered), [class*=link]:not(.no-hovered), .hovered');
-    this.cursorLeftPosition = document.documentElement.clientWidth / 2;
-    this.cursorTopPosition = document.documentElement.clientHeight / 2;
-  }
+	constructor() {
+		/** Acting cursor element */
+		this.cursor = document.querySelector('.js-cursor');
+		/**
+		 * Default hovered elements: all links, buttons, form elements.
+		 * For exeption use class 'js-no-hovered'.
+		 * For making hovered any element use class 'js-hovered'.
+		 */
+		this.hoveredElems = document.querySelectorAll(
+			`a:not(.js-no-hovered),
+			button:not(.js-no-hovered),
+			input:not(.js-no-hovered),
+			textarea:not(.js-no-hovered),
+			select:not(.js-no-hovered),
+			[class*=button]:not(.js-no-hovered),
+			[class*=btn]:not(.js-no-hovered),
+			[class*=link]:not(.js-no-hovered),
+			.js-hovered`
+		);
+		/** Cursor start position at page center */
+		this.cursorLeftPosition = document.documentElement.clientWidth / 2;
+		this.cursorTopPosition = document.documentElement.clientHeight / 2;
+	}
 
-  hideDefaultCursor() {
-    const style = document.createElement('style');
-    style.innerHTML = '* {cursor: none !important;}';
-    document.body.appendChild(style);
-  }
+	hideDefaultCursor() {
+		const style = document.createElement('style');
+		style.innerHTML = '* {cursor: none !important;}';
+		document.body.appendChild(style);
+	}
 
-  initCursor() {
-    this.cursor.classList.remove('cursor--hidden');
+	showCustomCursor() {
+		this.cursor.classList.remove('cursor--hidden');
+	}
 
-    document.addEventListener("mousemove", e => {
-      this.cursorLeftPosition = e.clientX;
-      this.cursorTopPosition = e.clientY;
+	hideCustomCursor() {
+		this.cursor.classList.add('cursor--hidden');
+	}
 
-      gsap.set(this.cursor, {
-        x: this.cursorLeftPosition,
-        y: this.cursorTopPosition
-      })
-    });
-  }
+	/** Move cursor element on page */
+	moveCursor() {
+		document.addEventListener("mousemove", e => {
+			this.cursorLeftPosition = e.clientX;
+			this.cursorTopPosition = e.clientY;
 
-  cursorOver() {
-    this.cursor.classList.add('cursor--hovered');
-  }
+			gsap.set(this.cursor, {
+				x: this.cursorLeftPosition,
+				y: this.cursorTopPosition
+			})
+		});
+	}
 
-  cursorOut() {
-    this.cursor.classList.remove('cursor--hovered');
-  }
+	/** Add default hover state */
+	cursorOver() {
+		this.cursor.classList.add('cursor--hovered');
+	}
 
-  resetCursor() {
-    this.cursorOut();
-  }
+	/** Remove default hover state */
+	cursorOut() {
+		this.cursor.classList.remove('cursor--hovered');
+	}
 
-  toggleHoverState() {
-    if (this.hoveredElems.length) {
-      this.hoveredElems.forEach(item => {
-        item.addEventListener('mouseover', () => {
-          this.cursorOver();
-        });
-        item.addEventListener('mouseout', () => {
-          this.cursorOut();
-        });
-      });
-    }
-  }
+	/** Remove all hover states */
+	resetCursor() {
+		this.cursorOut();
+	}
 
-  toggleHoverStateOnScroll() {
-    window.addEventListener('scroll', () => {
-      this.hoveredElems.forEach((el, i) => {
-        const coords = el.getBoundingClientRect();
-        const coordLeftTrue = this.cursorLeftPosition > coords.left && this.cursorLeftPosition < coords.right;
-        const coordTopTrue = this.cursorTopPosition > coords.top && this.cursorTopPosition < coords.bottom;
-        if (coordLeftTrue && coordTopTrue) {
-          this.cursorOver();
-        } else {
-          this.cursorOut();
-        }
-      });
-    });
-  }
+	/** Toggle cursor hover state by mouseover and mouseout events */
+	toggleHoverState() {
+		if (this.hoveredElems.length) {
+			this.hoveredElems.forEach(item => {
+				item.addEventListener('mouseover', () => {
+					this.cursorOver();
+				});
+				item.addEventListener('mouseout', () => {
+					this.cursorOut();
+				});
+			});
+		}
+	}
 
-  toggleCursorVisibility() {
-    document.addEventListener('mouseleave', e => {
-      this.cursor.classList.add('cursor--hidden');
-    })
-    document.addEventListener('mouseenter', e => {
-      this.cursor.classList.remove('cursor--hidden');
-    })
-  }
+	/** Toggle cursor hover state by scroll event */
+	toggleHoverStateOnScroll() {
+		window.addEventListener('scroll', () => {
+			this.hoveredElems.forEach((el, i) => {
+				const coords = el.getBoundingClientRect();
+				const coordLeftTrue = this.cursorLeftPosition > coords.left && this.cursorLeftPosition < coords.right;
+				const coordTopTrue = this.cursorTopPosition > coords.top && this.cursorTopPosition < coords.bottom;
+				if (coordLeftTrue && coordTopTrue) {
+					this.cursorOver();
+				} else {
+					this.cursorOut();
+				}
+			});
+		});
+	}
 
-  bindCursor() {
-    if (isTouch()) {
-      this.cursor.classList.add('cursor--hidden');
-    } else {
-      this.hideDefaultCursor();
-      this.initCursor();
-      this.toggleCursorVisibility();
-      this.toggleHoverStateOnScroll();
-      this.resetCursor();
-      this.hoveredCursor();
-    }
-  }
+	/** Hide cursor when mouse leave page */
+	toggleCursorVisibility() {
+		document.addEventListener('mouseleave', e => {
+			this.hideCustomCursor();
+		})
+		document.addEventListener('mouseenter', e => {
+			this.showCustomCursor();
+		})
+	}
+
+	/** Start custom cursor working */
+	init() {
+		if (!isTouch()) {
+			this.hideDefaultCursor();
+			this.showCustomCursor();
+			this.moveCursor();
+			this.toggleCursorVisibility();
+			this.toggleHoverStateOnScroll();
+			this.resetCursor();
+			this.hoveredCursor();
+		}
+	}
 }
