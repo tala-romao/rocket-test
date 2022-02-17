@@ -1,88 +1,98 @@
 // Input styling
 #{$input-txt} {
-  // styles
+	// styles
 
-  &[disabled] {
-    // styles
-    opacity: 1; // fix for safari
-  }
+	&[disabled] {
+		// styles
+		opacity: 1; // fix for safari
+	}
 }
 
 textarea {
-  resize: none;
-  overflow: auto;
+	overflow: auto;
+	resize: none;
 }
 
 // Checkbox and Radio styling
+
 .checkbox,
 .radio {
-  position: relative;
+	position: relative;
 
-  input {
-    position: absolute;
-    width: 0;
-    height: 0;
-    opacity: 0;
-  }
+	input {
+		position: absolute;
+		width: 0;
+		height: 0;
+		opacity: 0;
+	}
 
-  label {
-    cursor: pointer;
+	label {
+		cursor: pointer;
 
-    &::before {
-      content: "";
-      // styles for Box
-    }
-    &::after {
-      content: "";
-      // styles for Check in unchecked state
-    }
-  }
+		&::before {
+			content: "";
+			// styles for Box
+		}
 
-  input:checked + label {
-    &::after {
-      // styles for Check in checked state
-    }
-  }
+		&::after {
+			content: "";
+			// styles for Check in unchecked state
+		}
+	}
+
+	input:checked + label {
+
+		&::after {
+			// styles for Check in checked state
+		}
+	}
 }
 
 // Range input styling
 @mixin rangeThumb {
-  // thumb's styles
-  cursor: pointer;
+	// thumb's styles
+	cursor: pointer;
 }
 
 @mixin rangeTrack {
-  // track's styles
+	// track's styles
 }
 
 .range-input {
-  -webkit-appearance: none;
+	-webkit-appearance: none;
 
-  &::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    margin-top: -7px;
-    @include rangeThumb;
-  }
-  &::-moz-range-thumb {
-    @include rangeThumb;
-  }
-  &::-ms-thumb {
-    @include rangeThumb;
-    margin-top: 0;
-  }
+	&::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		margin-top: -7px;
 
-  &::-webkit-slider-runnable-track {
-    @include rangeTrack;
-  }
-  &::-moz-range-track {
-    @include rangeTrack;
-  }
-  &::-ms-track {
-    width: 100%;
-    cursor: pointer;
-    background: transparent;
-    border-color: transparent;
-    color: transparent;
-    @include rangeTrack;
-  }
+		@include rangeThumb;
+	}
+
+	&::-moz-range-thumb {
+		@include rangeThumb;
+	}
+
+	&::-ms-thumb {
+		@include rangeThumb;
+
+		margin-top: 0;
+	}
+
+	&::-webkit-slider-runnable-track {
+		@include rangeTrack;
+	}
+
+	&::-moz-range-track {
+		@include rangeTrack;
+	}
+
+	&::-ms-track {
+		width: 100%;
+		color: transparent;
+		cursor: pointer;
+		background: transparent;
+		border-color: transparent;
+
+		@include rangeTrack;
+	}
 }

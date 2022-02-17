@@ -4,6 +4,13 @@
 @import "vars";
 @import "mixins/general";
 @import "mixins/media";
+@import "generated/**/*";
+
+// Animations styles
+@import "common/animations";
+
+// Libs
+@import "../../node_modules/swiper/swiper";
 
 // Common styles
 @import "common/default";
@@ -11,6 +18,12 @@
 @import "common/layout";
 @import "common/forms";
 @import "common/buttons";
+@import "common/states";
+
+// Styles for JS-helpers
+@import "helpers/accordeon";
+@import "helpers/tabs";
+@import "helpers/custom-select";
 
 // Blocks styles
 @import "blocks/cursor";
@@ -19,6 +32,3 @@
 
 // Home Page styles
 @import "pages/home/hero";
-
-// Animations styles
-@import "common/animations";
