@@ -1,6 +1,16 @@
 .h1 {}
 
-.h2 {}
+.h2 {
+	font-size: 18px;
+
+	@include mobile {
+		font-size: 16px;
+	}
+
+	&::before {
+		content: "/ ";
+	}
+}
 
 .h3 {}
 
@@ -26,4 +36,8 @@
       text-decoration: none;
     }
   }
+}
+
+i {
+	font-family: $font-accent;
 }

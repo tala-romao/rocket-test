@@ -10,7 +10,7 @@
 @import "common/animations";
 
 // Libs
-@import "../../node_modules/swiper/swiper";
+@import "../../node_modules/swiper/swiper-bundle";
 
 // Common styles
 @import "common/default";
@@ -32,3 +32,6 @@
 
 // Home Page styles
 @import "pages/home/hero";
+@import "pages/home/text-color";
+@import "pages/home/window-mask";
+@import "pages/home/text-show-up";

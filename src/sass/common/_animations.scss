@@ -2,3 +2,13 @@
 	opacity: 0;
 	transform: translateY(50px);
 }
+
+.js-word-wrapper,
+.js-word {
+	display: inline-block;
+	overflow: hidden;
+}
+
+.js-word {
+	transform: translateY(100%);
+}

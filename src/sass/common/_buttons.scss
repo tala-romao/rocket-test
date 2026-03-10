@@ -1,1 +1,21 @@
-.btn {}
+.cta {
+	display: inline-flex;
+	align-items: flex-end;
+	min-width: 276px;
+	height: 70px;
+	padding: 15px;
+	background-color: $c-charcoal;
+	font-size: 14px;
+	text-transform: capitalize;
+	color: $c-ivory;
+	transition: background-color .3s;
+
+	&:hover {
+		background-color: #665751;
+	}
+
+	&--white {
+		background-color: $c-ivory;
+		color: $c-charcoal;
+	}
+}

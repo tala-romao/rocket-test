@@ -24,10 +24,10 @@
   "authors": "labtop",
   "devDependencies": {
     "@babel/core": "^7.16.7",
+    "@babel/eslint-parser": "^7.16.5",
     "@babel/preset-env": "^7.16.8",
     "@babel/register": "^7.16.9",
     "autoprefixer": "^10.4.2",
-    "@babel/eslint-parser": "^7.16.5",
     "babel-loader": "^8.2.3",
     "browser-sync": "^2.27.7",
     "core-js": "^3.20.2",
@@ -78,9 +78,10 @@
   "dependencies": {
     "@babel/plugin-transform-runtime": "^7.16.8",
     "@barba/core": "^2.9.7",
-    "gsap": "^3.9.1",
+    "flubber": "^0.4.2",
+    "gsap": "^3.11.5",
     "object-fit-images": "^3.2.4",
     "object-fit-videos": "^1.0.4",
-    "swiper": "^7.4.1"
+    "swiper": "^9.4.1"
   }
 }

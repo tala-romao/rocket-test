@@ -10,13 +10,17 @@ $b-desktop: 1899px;
 $b-desktop-maxi: 2239px;
 
 //fonts
-$font-default: helvetica, tahoma, arial, sans-serif;
+$font-default: HagridTrial, helvetica, tahoma, arial, sans-serif;
 $font-accent: helvetica, tahoma, arial, sans-serif;
 
 //colors
 $c-black: #000;
 $c-white: #fff;
 $c-accent: #fff;
+$c-charcoal: #312926;
+$c-ivory: #F9F0E8;
+$c-beige: #E6D2B5;
+$c-terracotta: #A9472C;
 
 // timing
 $time-sm: 300ms;
@@ -25,10 +29,10 @@ $time-lg: 800ms;
 $time-xl: 1100ms;
 
 // layout
-$container: 1180px;
-$wrap-lg: 60px;
-$wrap-md: 45px;
-$wrap-sm: 30px;
+$container: 1440px;
+$wrap-lg: 43px;
+$wrap-md: 30px;
+$wrap-sm: 16px;
 
 // tags
 $h: "h1, h2, h3, h4, h5, h6";

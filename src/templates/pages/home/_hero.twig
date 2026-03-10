@@ -1,0 +1,37 @@
+<div class="hero js-morph-section">
+	<div class="hero__container">
+		{% set slides = [
+			{
+				subtitle: 'Creators & Artists',
+				description: 'Independent creatives exploring new ideas, formats, and collaborations across art, design, media, and culture.'
+			},
+			{
+				subtitle: 'Startups & Entrepreneurs',
+				description: 'Early-stage teams and founders building creative-driven products, services, and platforms.'
+			},
+			{
+				subtitle: 'Brands & Businesses',
+				description: 'Companies looking to collaborate with creative talent, test concepts, or engage with new audiences.'
+			}
+		] %}
+
+		<div class="hero__slide hero__slide--black js-morph-bg">
+			<h1 class="hero__title">Who It’s For</h1>
+			<div class="hero__number">
+				{% for slide in slides %}
+					<span class="hero__number-item js-morph-text" data-index="{{ loop.index0 }}">{{ loop.index }}</span>
+				{% endfor %}
+			</div>
+			<div class="hero__info-wrapper">
+				{% for slide in slides %}
+					<div class="hero__info js-morph-text" data-index="{{ loop.index0 }}">
+						<h3 class="hero__subtitle">{{ slide.subtitle }}</h3>
+						<p class="hero__text">{{ slide.description }}</p>
+					</div>
+				{% endfor %}
+			</div>
+			{% include '../../blocks/_hero-figure.twig' %}
+			{# <img class="hero__figure hero__figure--black" src="img/inline/slide-1-figure.svg" alt=""> #}
+		</div>
+	</div>
+</div>

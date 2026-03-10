@@ -1,0 +1,161 @@
+$hero-elem-delay-step: .3s;
+$hero-elem-transition: opacity $hero-elem-delay-step ease-out;
+
+.hero {
+	height: 300vh;
+
+	&__container {
+		position: sticky;
+		top: 0;
+		margin: 0 auto;
+		max-width: 1920px;
+		overflow: hidden;
+	}
+
+	&__slide {
+		display: flex;
+		position: relative;
+		@include fullheight;
+		padding: 40px 44px;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-start;
+		align-content: space-between;
+		color: $c-ivory;
+		transition: $hero-elem-delay-step ease-out;
+		transition-property: background-color, color;
+
+		@include mobile {
+			padding: 27px 16px;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 50%;
+			width: 1px;
+			height: 100%;
+		}
+
+		&--black {
+			background-color: $c-charcoal;
+
+			&::after {
+				background-color: #413733;
+			}
+		}
+
+		&--red {
+			background-color: $c-terracotta;
+
+			&::after {
+				background-color: #D36242;
+			}
+		}
+
+		&--beige {
+			background-color: $c-beige;
+			color: $c-terracotta;
+
+			&::after {
+				background-color: rgba(80, 68, 64, 0.3);
+			}
+		}
+	}
+
+	&__title {
+		font-size: 30px;
+		line-height: 1.2;
+		text-transform: capitalize;
+
+		@include mobile {
+			font-size: 22px;
+		}
+	}
+
+	&__number {
+		position: relative;
+		margin-top: -.1em;
+		margin-right: -.1em;
+		font-family: $font-accent;
+		font-size: 300px;
+		line-height: 1;
+
+		@include mobile {
+			font-size: 220px;
+		}
+	}
+
+	&__number-item {
+		position: absolute;
+		top: 0;
+		right: 0;
+		transition: $hero-elem-transition;
+
+		&:not(:first-child) {
+			opacity: 0;
+		}
+	}
+
+	&__info-wrapper {
+		position: relative;
+		width: 100%;
+	}
+
+	&__info {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		max-width: 418px;
+		transition: $hero-elem-transition;
+
+		@include mobile {
+			max-width: 266px;
+		}
+
+		&:not(:first-child) {
+			opacity: 0;
+		}
+	}
+
+	&__subtitle {
+		margin-bottom: 30px;
+		font-size: 22px;
+		line-height: 1.5;
+		text-transform: capitalize;
+
+		@include mobile {
+			font-size: 18px;
+		}
+	}
+
+	&__text {
+		font-size: 16px;
+		line-height: 1.5;
+		text-transform: capitalize;
+
+		@include mobile {
+			font-size: 14px;
+		}
+	}
+
+	&__figure {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		width: percentage(537/1440);
+		pointer-events: none;
+		overflow: visible;
+		transition: $hero-elem-transition;
+
+		@include mobile {
+			width: percentage(264/393);
+		}
+
+		.js-morph-figure-romb {
+			opacity: 0;
+		}
+	}
+}
